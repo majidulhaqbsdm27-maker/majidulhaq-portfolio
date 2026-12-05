@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # Replace with your real URL after deployment
-Sitemap: https://YOUR-USERNAME.github.io/majid-portfolio/sitemap.xml
+Sitemap: https://majidulhaqbsdm27-maker.github.io/majidulhaq-portfolio/sitemap.xml
