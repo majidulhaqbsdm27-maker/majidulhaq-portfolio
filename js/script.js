@@ -13,3 +13,12 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es
 document.getElementById('yr').textContent=new Date().getFullYear();
 t.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
 })();
+
+(function(){
+var els=document.querySelectorAll('[data-count]');
+if(!els.length||!('IntersectionObserver' in window)||(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches))return;
+function fmt(n){return n.toLocaleString('en-US')}
+function run(el){var end=+el.getAttribute('data-count'),t0=null,d=1400;function step(t){if(!t0)t0=t;var p=Math.min((t-t0)/d,1),e=1-Math.pow(1-p,3);el.textContent=fmt(Math.round(end*e));if(p<1)requestAnimationFrame(step);else el.textContent=fmt(end)}requestAnimationFrame(step)}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){run(e.target);io.unobserve(e.target)}})},{threshold:.4});
+els.forEach(function(el){el.textContent='0';io.observe(el)});
+})();
